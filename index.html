@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Srikant communication • Declaration App</title>
+  <title>Srikant communication &bull; Declaration App</title>
   <style>
     :root {
       --tri-top: #fff3e6;
@@ -31,7 +31,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: "Segoe UI", Roboto, Arial, "Noto Color Emoji", "Segoe UI Emoji", sans-serif;
       color: var(--ink);
       background: linear-gradient(180deg, var(--tri-top) 0%, var(--tri-mid) 50%, var(--tri-bot) 100%);
     }
@@ -162,7 +162,16 @@
     .dash-btn.teal { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); color: #fff; border-color: transparent; }
     .dash-btn.indigo { background: linear-gradient(135deg, var(--indigo), var(--indigo-dark)); color: #fff; border-color: transparent; }
     .dash-btn.amber { background: linear-gradient(135deg, var(--amber), var(--amber-dark)); color: #fff; border-color: transparent; }
-    .dash-top { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 1.65rem; }
+    .dash-top { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 1.35rem; font-weight: 900; }
+    .icon-chip {
+      display: inline-grid; place-items: center;
+      width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(255,255,255,0.2);
+      font-size: 0.9rem; letter-spacing: 0.5px;
+    }
+    .dash-btn:not(.teal):not(.indigo):not(.amber) .icon-chip {
+      background: #e2e8f0; color: var(--ink);
+    }
     .pill-tag { font-size: 0.76rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,0.2); }
     .pill-count { font-size: 0.85rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: #ccfbf1; color: var(--teal-dark); }
     .dash-title { font-size: 1.2rem; font-weight: 800; }
@@ -321,7 +330,7 @@
         <div class="logo">SC</div>
         <div>
           <div class="title">Srikant communication</div>
-          <div class="sub">Resident, Income &amp; OBC Declaration • Half A4 Print</div>
+          <div class="sub">Resident, Income &amp; OBC Declaration &bull; Half A4 Print</div>
         </div>
       </div>
       <button class="btn-pill" type="button" data-action="dash">Dashboard</button>
@@ -332,7 +341,6 @@
       <button type="button" data-action="close-toast">OK</button>
     </div>
 
-    <!-- DASHBOARD -->
     <section id="screenDash" class="screen active">
       <div class="hero">
         <div>
@@ -343,61 +351,56 @@
         <div class="kpis">
           <div class="kpi"><strong id="kpiTotal">0</strong><span>Saved</span></div>
           <div class="kpi"><strong id="kpiToday">0</strong><span>Today</span></div>
-          <div class="kpi"><strong>A4 ½</strong><span>Format</span></div>
+          <div class="kpi"><strong>A4 1/2</strong><span>Format</span></div>
         </div>
       </div>
 
       <div class="dash-cards">
         <button class="dash-btn teal" type="button" data-action="open-resident">
-          <div class="dash-top"><span>??</span><span class="pill-tag">Open Menu</span></div>
+          <div class="dash-top"><span class="icon-chip">RES</span><span class="pill-tag">Open Menu</span></div>
           <div class="dash-title">Resident Form</div>
-          <div class="dash-desc">Resident Declaration • PDF, Word &amp; Half A4 Print</div>
+          <div class="dash-desc">Resident Declaration &bull; PDF, Word &amp; Half A4 Print</div>
         </button>
 
         <button class="dash-btn indigo" type="button" data-action="open-income">
-          <div class="dash-top"><span>??</span><span class="pill-tag">Open Menu</span></div>
+          <div class="dash-top"><span class="icon-chip">INC</span><span class="pill-tag">Open Menu</span></div>
           <div class="dash-title">Income Form</div>
-          <div class="dash-desc">Annual Income Declaration • Auto Total, PDF &amp; Word</div>
+          <div class="dash-desc">Annual Income Declaration &bull; Auto Total, PDF &amp; Word</div>
         </button>
 
         <button class="dash-btn amber" type="button" data-action="open-obc">
-          <div class="dash-top"><span>??</span><span class="pill-tag">Open Menu</span></div>
+          <div class="dash-top"><span class="icon-chip">OBC</span><span class="pill-tag">Open Menu</span></div>
           <div class="dash-title">OBC Declaration Form</div>
-          <div class="dash-desc">State &amp; S.I. No of State Locked: Odisha • PDF &amp; Word</div>
+          <div class="dash-desc">State &amp; S.I. No of State Locked: Odisha &bull; PDF &amp; Word</div>
         </button>
 
         <button class="dash-btn" type="button" data-action="open-generated">
-          <div class="dash-top"><span>???</span><span class="pill-count" id="dashCount">0</span></div>
+          <div class="dash-top"><span class="icon-chip">SAV</span><span class="pill-count" id="dashCount">0</span></div>
           <div class="dash-title">Generated Forms</div>
           <div class="dash-desc">Filter, search, edit, print, PDF &amp; Word download</div>
         </button>
       </div>
     </section>
 
-    <!-- RESIDENT FORM -->
     <section id="screenResident" class="screen">
       <div class="sub-bar">
-        <button class="back-btn" type="button" data-action="dash">? Dashboard</button>
+        <button class="back-btn" type="button" data-action="dash">&#8592; Dashboard</button>
         <h2>Resident Form</h2>
       </div>
       <div class="action-grid">
-        <button class="act-btn teal" type="button" data-action="new-resident">? Generate New</button>
-        <button class="act-btn green" type="button" data-action="save-resident">?? Save Form</button>
-        <button class="act-btn" type="button" data-action="print-resident">??? Print Half A4</button>
-        <button class="act-btn pdf" type="button" data-action="pdf-resident">?? Download PDF</button>
-        <button class="act-btn dark" type="button" data-action="word-resident">?? Download Word</button>
+        <button class="act-btn teal" type="button" data-action="new-resident">+ Generate New</button>
+        <button class="act-btn green" type="button" data-action="save-resident">Save Form</button>
+        <button class="act-btn" type="button" data-action="print-resident">Print Half A4</button>
+        <button class="act-btn pdf" type="button" data-action="pdf-resident">Download PDF</button>
+        <button class="act-btn dark" type="button" data-action="word-resident">Download Word</button>
       </div>
-
       <div id="resPanel" class="card form-panel open">
-        <div class="card-head">
-          <h3>Resident Applicant Details</h3>
-          <span id="resEditBadge" class="warn-pill" hidden>Editing Saved Form</span>
-        </div>
+        <div class="card-head"><h3>Resident Applicant Details</h3><span id="resEditBadge" class="warn-pill" hidden>Editing Saved Form</span></div>
         <div class="fields">
           <div class="field"><label for="resTitle">Title</label><select id="resTitle" autocomplete="off"><option value="Sri">Sri</option><option value="Smt">Smt</option><option value="Miss">Miss</option></select></div>
           <div class="field"><label for="resName">Applicant Name *</label><input id="resName" type="text" autocomplete="off" spellcheck="false" /></div>
           <div class="field"><label for="resAge">Age (Years)</label><input id="resAge" type="number" min="1" max="120" autocomplete="off" /></div>
-          <div class="field"><label for="resFather">S/D of Father Name</label><input id="resFather" type="text" autocomplete="off" spellcheck="false" /></div>
+          <div class="field"><label for="resFather">S/D of Sri</label><input id="resFather" type="text" autocomplete="off" spellcheck="false" /></div>
           <div class="field"><label for="resVillage">Village</label><input id="resVillage" type="text" autocomplete="off" spellcheck="false" /></div>
           <div class="field"><label for="resPost">Post</label><input id="resPost" type="text" autocomplete="off" spellcheck="false" /></div>
           <div class="field"><label for="resPS">PS</label><input id="resPS" type="text" autocomplete="off" spellcheck="false" /></div>
@@ -408,37 +411,31 @@
           <div class="field"><label for="resPurpose">For My (Purpose)</label><input id="resPurpose" type="text" autocomplete="off" spellcheck="false" /></div>
         </div>
       </div>
-
       <div class="card">
-        <div class="card-head"><h3>Live Preview (Half A4)</h3><span class="sub">210mm × 148.5mm</span></div>
+        <div class="card-head"><h3>Live Preview (Half A4)</h3><span class="sub">210mm x 148.5mm</span></div>
         <div class="paper-scroll"><div id="resPreview"></div></div>
       </div>
     </section>
 
-    <!-- INCOME FORM -->
     <section id="screenIncome" class="screen">
       <div class="sub-bar">
-        <button class="back-btn" type="button" data-action="dash">? Dashboard</button>
+        <button class="back-btn" type="button" data-action="dash">&#8592; Dashboard</button>
         <h2>Income Declaration Form</h2>
       </div>
       <div class="action-grid">
-        <button class="act-btn indigo" type="button" data-action="new-income">? Generate New</button>
-        <button class="act-btn green" type="button" data-action="save-income">?? Save Form</button>
-        <button class="act-btn" type="button" data-action="print-income">??? Print Half A4</button>
-        <button class="act-btn pdf" type="button" data-action="pdf-income">?? Download PDF</button>
-        <button class="act-btn dark" type="button" data-action="word-income">?? Download Word</button>
+        <button class="act-btn indigo" type="button" data-action="new-income">+ Generate New</button>
+        <button class="act-btn green" type="button" data-action="save-income">Save Form</button>
+        <button class="act-btn" type="button" data-action="print-income">Print Half A4</button>
+        <button class="act-btn pdf" type="button" data-action="pdf-income">Download PDF</button>
+        <button class="act-btn dark" type="button" data-action="word-income">Download Word</button>
       </div>
-
       <div id="incPanel" class="card form-panel open">
-        <div class="card-head">
-          <h3>Income Applicant Details</h3>
-          <span id="incEditBadge" class="warn-pill" hidden>Editing Saved Form</span>
-        </div>
+        <div class="card-head"><h3>Income Applicant Details</h3><span id="incEditBadge" class="warn-pill" hidden>Editing Saved Form</span></div>
         <div class="fields">
           <div class="field"><label for="incTitle">Title</label><select id="incTitle" autocomplete="off"><option value="Sri">Sri</option><option value="Smt">Smt</option><option value="Miss">Miss</option></select></div>
           <div class="field"><label for="incName">Applicant Name *</label><input id="incName" type="text" autocomplete="off" spellcheck="false" /></div>
           <div class="field"><label for="incAge">Age (Years)</label><input id="incAge" type="number" min="1" max="120" autocomplete="off" /></div>
-          <div class="field"><label for="incFather">S/D of Father Name</label><input id="incFather" type="text" autocomplete="off" spellcheck="false" /></div>
+          <div class="field"><label for="incFather">S/D of</label><input id="incFather" type="text" autocomplete="off" spellcheck="false" /></div>
           <div class="field"><label for="incRes">Resident of</label><input id="incRes" type="text" autocomplete="off" spellcheck="false" /></div>
           <div class="field"><label for="incPost">PO</label><input id="incPost" type="text" autocomplete="off" spellcheck="false" /></div>
           <div class="field"><label for="incPS">PS</label><input id="incPS" type="text" autocomplete="off" spellcheck="false" /></div>
@@ -451,27 +448,24 @@
           <div class="field"><label for="incPurpose">Purpose of Certificate</label><input id="incPurpose" type="text" autocomplete="off" spellcheck="false" /></div>
         </div>
       </div>
-
       <div class="card">
-        <div class="card-head"><h3>Live Preview (Half A4)</h3><span class="sub">210mm × 148.5mm</span></div>
+        <div class="card-head"><h3>Live Preview (Half A4)</h3><span class="sub">210mm x 148.5mm</span></div>
         <div class="paper-scroll"><div id="incPreview"></div></div>
       </div>
     </section>
 
-    <!-- OBC FORM -->
     <section id="screenOBC" class="screen">
       <div class="sub-bar">
-        <button class="back-btn" type="button" data-action="dash">? Dashboard</button>
+        <button class="back-btn" type="button" data-action="dash">&#8592; Dashboard</button>
         <h2>OBC Declaration Form</h2>
       </div>
       <div class="action-grid">
-        <button class="act-btn amber" type="button" data-action="new-obc">? Generate New</button>
-        <button class="act-btn green" type="button" data-action="save-obc">?? Save Form</button>
-        <button class="act-btn" type="button" data-action="print-obc">??? Print Half A4</button>
-        <button class="act-btn pdf" type="button" data-action="pdf-obc">?? Download PDF</button>
-        <button class="act-btn dark" type="button" data-action="word-obc">?? Download Word</button>
+        <button class="act-btn amber" type="button" data-action="new-obc">+ Generate New</button>
+        <button class="act-btn green" type="button" data-action="save-obc">Save Form</button>
+        <button class="act-btn" type="button" data-action="print-obc">Print Half A4</button>
+        <button class="act-btn pdf" type="button" data-action="pdf-obc">Download PDF</button>
+        <button class="act-btn dark" type="button" data-action="word-obc">Download Word</button>
       </div>
-
       <div id="obcPanel" class="card form-panel open">
         <div class="card-head">
           <h3>OBC Applicant Details</h3>
@@ -479,10 +473,10 @@
           <span id="obcEditBadge" class="warn-pill" hidden>Editing Saved Form</span>
         </div>
         <div class="fields">
-          <div class="field"><label for="obcTitle">Title</label><select id="obcTitle" autocomplete="off"><option value="Sri">Sri</option><option value="Smt">Smt</option><option value="Miss">Miss</option></select></div>
+          <div class="field"><label for="obcTitle">Title</label><select id="obcTitle" autocomplete="off"><option value="Sri/Smt">Sri/Smt</option><option value="Sri">Sri</option><option value="Smt">Smt</option></select></div>
           <div class="field"><label for="obcName">Applicant Name *</label><input id="obcName" type="text" autocomplete="off" spellcheck="false" /></div>
           <div class="field"><label for="obcAge">Age (Years)</label><input id="obcAge" type="number" min="1" max="120" autocomplete="off" /></div>
-          <div class="field"><label for="obcFather">S/D of father Name</label><input id="obcFather" type="text" autocomplete="off" spellcheck="false" /></div>
+          <div class="field"><label for="obcFather">S/o</label><input id="obcFather" type="text" autocomplete="off" spellcheck="false" /></div>
           <div class="field"><label for="obcVillage">Village</label><input id="obcVillage" type="text" autocomplete="off" spellcheck="false" /></div>
           <div class="field"><label for="obcPO">PO</label><input id="obcPO" type="text" autocomplete="off" spellcheck="false" /></div>
           <div class="field"><label for="obcPS">PS</label><input id="obcPS" type="text" autocomplete="off" spellcheck="false" /></div>
@@ -496,17 +490,15 @@
           <div class="field"><label for="obcPurpose">For My (Purpose)</label><input id="obcPurpose" type="text" autocomplete="off" spellcheck="false" /></div>
         </div>
       </div>
-
       <div class="card">
-        <div class="card-head"><h3>Live Preview (Half A4)</h3><span class="sub">210mm × 148.5mm</span></div>
+        <div class="card-head"><h3>Live Preview (Half A4)</h3><span class="sub">210mm x 148.5mm</span></div>
         <div class="paper-scroll"><div id="obcPreview"></div></div>
       </div>
     </section>
 
-    <!-- GENERATED FORMS -->
     <section id="screenGenerated" class="screen">
       <div class="sub-bar">
-        <button class="back-btn" type="button" data-action="dash">? Dashboard</button>
+        <button class="back-btn" type="button" data-action="dash">&#8592; Dashboard</button>
         <h2>Generated Forms</h2>
       </div>
       <div class="search-row">
@@ -526,60 +518,24 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "srikant_comm_declarations_v1";
+      const STORAGE_KEY = "srikant_comm_declarations_v2";
       let records = [];
       let toastTimer = null;
-
       const $ = (id) => document.getElementById(id);
       const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       const num = (v) => Number(v || 0) || 0;
 
-      function loadRecords() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) records = JSON.parse(raw);
-        } catch (_) {}
-      }
-
-      function saveRecords() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (_) {}
-        updateKPIs();
-      }
-
-      function notify(msg) {
-        const toast = $("toast");
-        $("toastMsg").textContent = msg;
-        toast.classList.remove("show");
-        void toast.offsetWidth;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 4500);
-      }
+      function loadRecords() { try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) records = JSON.parse(raw); } catch (_) {} }
+      function saveRecords() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (_) {} updateKPIs(); }
+      function notify(msg) { const t = $("toast"); $("toastMsg").textContent = msg; t.classList.remove("show"); void t.offsetWidth; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 4500); }
 
       function clearAllForms() {
-        $("resPanel").classList.add("open");
-        delete $("resPanel").dataset.editId;
-        ["resName","resAge","resFather","resVillage","resPost","resPS","resDist","resSinceY","resSinceM","resTahsildar","resPurpose"]
-          .forEach((id) => { $(id).value = ""; });
-        $("resTitle").value = "Sri";
-        $("resEditBadge").hidden = true;
-
-        $("incPanel").classList.add("open");
-        delete $("incPanel").dataset.editId;
-        ["incName","incAge","incFather","incRes","incPost","incPS","incDist","incMouza","incAgri","incPension","incOther","incTahsildar","incPurpose"]
-          .forEach((id) => { $(id).value = ""; });
-        $("incTitle").value = "Sri";
-        $("incEditBadge").hidden = true;
-
-        $("obcPanel").classList.add("open");
-        delete $("obcPanel").dataset.editId;
-        ["obcName","obcAge","obcFather","obcVillage","obcPO","obcPS","obcDist","obcCaste","obcSubCaste","obcTahsildar","obcCertType","obcPurpose"]
-          .forEach((id) => { $(id).value = ""; });
-        $("obcState").value = "Odisha";
-        $("obcSlNo").value = "Odisha";
-        $("obcTitle").value = "Sri/Smt";
-        $("obcEditBadge").hidden = true;
-
+        ["resName","resAge","resFather","resVillage","resPost","resPS","resDist","resSinceY","resSinceM","resTahsildar","resPurpose"].forEach((id) => { $(id).value = ""; });
+        $("resTitle").value = "Sri"; delete $("resPanel").dataset.editId; $("resEditBadge").hidden = true;
+        ["incName","incAge","incFather","incRes","incPost","incPS","incDist","incMouza","incAgri","incPension","incOther","incTahsildar","incPurpose"].forEach((id) => { $(id).value = ""; });
+        $("incTitle").value = "Sri"; delete $("incPanel").dataset.editId; $("incEditBadge").hidden = true;
+        ["obcName","obcAge","obcFather","obcVillage","obcPO","obcPS","obcDist","obcCaste","obcSubCaste","obcTahsildar","obcCertType","obcPurpose"].forEach((id) => { $(id).value = ""; });
+        $("obcState").value = "Odisha"; $("obcSlNo").value = "Odisha"; $("obcTitle").value = "Sri/Smt"; delete $("obcPanel").dataset.editId; $("obcEditBadge").hidden = true;
         updatePreviews();
       }
 
@@ -589,402 +545,100 @@
         $("screenIncome").classList.toggle("active", name === "income");
         $("screenOBC").classList.toggle("active", name === "obc");
         $("screenGenerated").classList.toggle("active", name === "generated");
-        if (name === "dash") {
-          clearAllForms();
-          updateKPIs();
-        }
+        if (name === "dash") { clearAllForms(); updateKPIs(); }
         if (name === "generated") renderSaved();
       }
 
       function updateKPIs() {
         const today = new Date().toLocaleDateString("en-IN");
-        const todayCount = records.filter((r) => r.savedDate === today).length;
         $("kpiTotal").textContent = String(records.length);
-        $("kpiToday").textContent = String(todayCount);
+        $("kpiToday").textContent = String(records.filter((r) => r.savedDate === today).length);
         $("dashCount").textContent = String(records.length);
       }
 
-      function getResidentData() {
-        return {
-          type: "RESIDENT",
-          id: $("resPanel").dataset.editId || null,
-          titlePrefix: $("resTitle").value || "Sri",
-          applicantName: $("resName").value.trim(),
-          ageYears: $("resAge").value.trim(),
-          fatherName: $("resFather").value.trim(),
-          village: $("resVillage").value.trim(),
-          postOffice: $("resPost").value.trim(),
-          policeStation: $("resPS").value.trim(),
-          district: $("resDist").value.trim(),
-          sinceYears: $("resSinceY").value.trim(),
-          sinceMonths: $("resSinceM").value.trim(),
-          tahsildar: $("resTahsildar").value.trim(),
-          purpose: $("resPurpose").value.trim()
-        };
-      }
-
-      function getIncomeData() {
-        const agri = num($("incAgri").value);
-        const pension = num($("incPension").value);
-        const other = num($("incOther").value);
-        return {
-          type: "INCOME",
-          id: $("incPanel").dataset.editId || null,
-          titlePrefix: $("incTitle").value || "Sri",
-          applicantName: $("incName").value.trim(),
-          ageYears: $("incAge").value.trim(),
-          fatherName: $("incFather").value.trim(),
-          residentOf: $("incRes").value.trim(),
-          postOffice: $("incPost").value.trim(),
-          policeStation: $("incPS").value.trim(),
-          district: $("incDist").value.trim(),
-          mouza: $("incMouza").value.trim(),
-          agriIncome: $("incAgri").value.trim(),
-          pensionIncome: $("incPension").value.trim(),
-          otherIncome: $("incOther").value.trim(),
-          totalIncome: String(agri + pension + other),
-          tahsildar: $("incTahsildar").value.trim(),
-          purpose: $("incPurpose").value.trim()
-        };
-      }
-
-      function getOBCData() {
-        return {
-          type: "OBC",
-          id: $("obcPanel").dataset.editId || null,
-          titlePrefix: $("obcTitle").value || "Sri/Smt",
-          applicantName: $("obcName").value.trim(),
-          ageYears: $("obcAge").value.trim(),
-          fatherName: $("obcFather").value.trim(),
-          village: $("obcVillage").value.trim(),
-          postOffice: $("obcPO").value.trim(),
-          policeStation: $("obcPS").value.trim(),
-          district: $("obcDist").value.trim(),
-          state: "Odisha",
-          caste: $("obcCaste").value.trim(),
-          subCaste: $("obcSubCaste").value.trim(),
-          slNo: "Odisha",
-          tahsildar: $("obcTahsildar").value.trim(),
-          certType: $("obcCertType").value.trim(),
-          purpose: $("obcPurpose").value.trim()
-        };
-      }
-
-      function sigBlock() {
-        return `
-          <div class="sig-wrap">
-            <div class="sig-box">
-              <div class="sig-space"></div>
-              <div class="sig-line">Signature of the Applicant</div>
-            </div>
-          </div>
-        `;
-      }
-
-      function renderResidentSheet(d) {
-        const fill = (v, minW = 68) => `<span class="blank" style="min-width:${minW}px;">${v ? esc(v) : "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"}</span>`;
-        return `
-          <div class="sheet">
-            <div class="sheet-title">RESIDENT DECLARATION</div>
-            <p>
-              I ${esc(d.titlePrefix || "Sri/Smt/Miss")} ${fill(d.applicantName, 170)},
-              age about ${fill(d.ageYears, 54)}, Year, S/D of Sri ${fill(d.fatherName, 140)},
-            </p>
-            <p>
-              Residence of Village ${fill(d.village, 140)}, Post ${fill(d.postOffice, 105)},
-              PS ${fill(d.policeStation, 125)},
-            </p>
-            <p>
-              Dist. ${fill(d.district, 160)}. In The State of Odisha Since ${fill(d.sinceYears, 54)}
-              Years and ${fill(d.sinceMonths, 54)} Month.
-            </p>
-            <p>That I am The Deponent as well acquainted with the contents of this declaration.</p>
-            <p>
-              That I swear this declaration in order to file bit before the Tahsildar ${fill(d.tahsildar, 140)},
-              to obtain RESIDENCE Certificate for My ${fill(d.purpose, 140)}.
-            </p>
-            <p>Above stated conted are true to the best of my knowledge belief and information.</p>
-            ${sigBlock()}
-          </div>
-        `;
-      }
-
-      function renderIncomeSheet(d) {
-        const fill = (v, minW = 68) => `<span class="blank" style="min-width:${minW}px;">${v ? esc(v) : "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"}</span>`;
-        const total = num(d.agriIncome) + num(d.pensionIncome) + num(d.otherIncome);
-        return `
-          <div class="sheet">
-            <div class="sheet-title">INCOME DECLARATION</div>
-            <p>
-              I ${esc(d.titlePrefix || "Sri/Smt/Miss")} ${fill(d.applicantName, 155)}, aged about ${fill(d.ageYears, 48)} years
-              S/D of ${fill(d.fatherName, 130)}, Resident of ${fill(d.residentOf, 115)},
-              PO- ${fill(d.postOffice, 80)} PS- ${fill(d.policeStation, 90)}. The District- ${fill(d.district, 110)},
-              do hereby solemnly affirm on oath and declare as under.
-            </p>
-            <p>That, I am the deponent as well acquainted with the contents of this declaration.</p>
-            <p>That, I am a small cultivator, having Landed property at Mouza ${fill(d.mouza, 155)}.</p>
-            <div class="income-table">
-              <div>That, my annual Income is:</div>
-              <div class="income-row"><span>From Agricultural Sources</span><span>Rs. ${esc(d.agriIncome || "0")}/-</span></div>
-              <div class="income-row"><span>From Pension</span><span>Rs. ${esc(d.pensionIncome || "0")}/-</span></div>
-              <div class="income-row"><span>From Other Sources</span><span>Rs. ${esc(d.otherIncome || "0")}/-</span></div>
-              <div class="income-row income-total"><span>Total per Annual</span><span>Rs. ${esc(String(total))}/-</span></div>
-            </div>
-            <p>
-              That, I swear this declaration in order to file it before the Tahasildar, ${fill(d.tahsildar, 105)}
-              to obtain Annual Income Certificate for purpose of ${fill(d.purpose, 115)}.
-            </p>
-            <p>Above stated contents are true to the best of my knowledge, belief and information.</p>
-            ${sigBlock()}
-          </div>
-        `;
-      }
-
-      function renderOBCSheet(d) {
-        const fill = (v, minW = 68) => `<span class="blank" style="min-width:${minW}px;">${v ? esc(v) : "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"}</span>`;
-        return `
-          <div class="sheet">
-            <div class="sheet-title">OBC DECLARATION</div>
-            <p>
-              I ${esc(d.titlePrefix || "Sri/Smt")} ${fill(d.applicantName, 165)} aged about ${fill(d.ageYears, 48)} years
-              S/o ${fill(d.fatherName, 130)} Resident of Village– ${fill(d.village, 115)}, PO- ${fill(d.postOffice, 80)},
-              PS- ${fill(d.policeStation, 90)}, DIST- ${fill(d.district, 120)},
-            </p>
-            <p>That I am the deponent as well acquainted with the contents of this declaration.</p>
-            <p>
-              That I belongs of State <span class="locked-val">Odisha</span> Cast being ${fill(d.caste, 95)} sub cast ${fill(d.subCaste, 95)}
-              vide S.I. No of State <span class="locked-val">Odisha</span> List wich is recognized as welfare Department of India.
-            </p>
-            <p>
-              That I Swear this declaration in order to file it before the Thasildar, ${fill(d.tahsildar, 105)}
-              to obtain ${fill(d.certType, 85)} Certificate for For my ${fill(d.purpose, 125)}.
-            </p>
-            <p>Above stated conted are true to the best of my knowledge belief and information.</p>
-            ${sigBlock()}
-          </div>
-        `;
-      }
-
-      function renderSheetByRecord(r) {
-        if (r.type === "INCOME") return renderIncomeSheet(r);
-        if (r.type === "OBC") return renderOBCSheet(r);
-        return renderResidentSheet(r);
-      }
-
-      function updatePreviews() {
-        $("resPreview").innerHTML = renderResidentSheet(getResidentData());
-        $("incPreview").innerHTML = renderIncomeSheet(getIncomeData());
-        $("obcPreview").innerHTML = renderOBCSheet(getOBCData());
-      }
+      function getResidentData() { return { type: "RESIDENT", id: $("resPanel").dataset.editId || null, titlePrefix: $("resTitle").value || "Sri", applicantName: $("resName").value.trim(), ageYears: $("resAge").value.trim(), fatherName: $("resFather").value.trim(), village: $("resVillage").value.trim(), postOffice: $("resPost").value.trim(), policeStation: $("resPS").value.trim(), district: $("resDist").value.trim(), sinceYears: $("resSinceY").value.trim(), sinceMonths: $("resSinceM").value.trim(), tahsildar: $("resTahsildar").value.trim(), purpose: $("resPurpose").value.trim() }; }
+      function getIncomeData() { const agri = num($("incAgri").value), pension = num($("incPension").value), other = num($("incOther").value); return { type: "INCOME", id: $("incPanel").dataset.editId || null, titlePrefix: $("incTitle").value || "Sri", applicantName: $("incName").value.trim(), ageYears: $("incAge").value.trim(), fatherName: $("incFather").value.trim(), residentOf: $("incRes").value.trim(), postOffice: $("incPost").value.trim(), policeStation: $("incPS").value.trim(), district: $("incDist").value.trim(), mouza: $("incMouza").value.trim(), agriIncome: $("incAgri").value.trim(), pensionIncome: $("incPension").value.trim(), otherIncome: $("incOther").value.trim(), totalIncome: String(agri + pension + other), tahsildar: $("incTahsildar").value.trim(), purpose: $("incPurpose").value.trim() }; }
+      function getOBCData() { return { type: "OBC", id: $("obcPanel").dataset.editId || null, titlePrefix: $("obcTitle").value || "Sri/Smt", applicantName: $("obcName").value.trim(), ageYears: $("obcAge").value.trim(), fatherName: $("obcFather").value.trim(), village: $("obcVillage").value.trim(), postOffice: $("obcPO").value.trim(), policeStation: $("obcPS").value.trim(), district: $("obcDist").value.trim(), state: "Odisha", caste: $("obcCaste").value.trim(), subCaste: $("obcSubCaste").value.trim(), slNo: "Odisha", tahsildar: $("obcTahsildar").value.trim(), certType: $("obcCertType").value.trim(), purpose: $("obcPurpose").value.trim() }; }
+      function sigBlock() { return '<div class="sig-wrap"><div class="sig-box"><div class="sig-space"></div><div class="sig-line">Signature of the Applicant</div></div></div>'; }
+      function renderResidentSheet(d) { const fill = (v, m = 68) => `<span class="blank" style="min-width:${m}px;">${v ? esc(v) : "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"}</span>`; return `<div class="sheet"><div class="sheet-title">RESIDENT DECLARATION</div><p>I ${esc(d.titlePrefix)} ${fill(d.applicantName, 170)}, age about ${fill(d.ageYears, 54)}, Year, S/D of Sri ${fill(d.fatherName, 140)},</p><p>Residence of Village ${fill(d.village, 140)}, Post ${fill(d.postOffice, 105)}, PS ${fill(d.policeStation, 125)},</p><p>Dist. ${fill(d.district, 160)}. In The State of Odisha Since ${fill(d.sinceYears, 54)} Years and ${fill(d.sinceMonths, 54)} Month.</p><p>That I am The Deponent as well acquainted with the contents of this declaration.</p><p>That I swear this declaration in order to file bit before the Tahsildar ${fill(d.tahsildar, 140)}, to obtain RESIDENCE Certificate for My ${fill(d.purpose, 140)}.</p><p>Above stated conted are true to the best of my knowledge belief and information.</p>${sigBlock()}</div>`; }
+      function renderIncomeSheet(d) { const fill = (v, m = 68) => `<span class="blank" style="min-width:${m}px;">${v ? esc(v) : "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"}</span>`; const total = num(d.agriIncome) + num(d.pensionIncome) + num(d.otherIncome); return `<div class="sheet"><div class="sheet-title">INCOME DECLARATION</div><p>I ${esc(d.titlePrefix)} ${fill(d.applicantName, 155)}, aged about ${fill(d.ageYears, 48)} years S/D of ${fill(d.fatherName, 130)}, Resident of ${fill(d.residentOf, 115)}, PO- ${fill(d.postOffice, 80)} PS- ${fill(d.policeStation, 90)}. The District- ${fill(d.district, 110)}, do hereby solemnly affirm on oath and declare as under.</p><p>That, I am the deponent as well acquainted with the contents of this declaration.</p><p>That, I am a small cultivator, having Landed property at Mouza ${fill(d.mouza, 155)}.</p><div class="income-table"><div>That, my annual Income is:</div><div class="income-row"><span>From Agricultural Sources</span><span>Rs. ${esc(d.agriIncome || "0")}/-</span></div><div class="income-row"><span>From Pension</span><span>Rs. ${esc(d.pensionIncome || "0")}/-</span></div><div class="income-row"><span>From Other Sources</span><span>Rs. ${esc(d.otherIncome || "0")}/-</span></div><div class="income-row income-total"><span>Total per Annual</span><span>Rs. ${esc(String(total))}/-</span></div></div><p>That, I swear this declaration in order to file it before the Tahasildar, ${fill(d.tahsildar, 105)} to obtain Annual Income Certificate for purpose of ${fill(d.purpose, 115)}.</p><p>Above stated contents are true to the best of my knowledge, belief and information.</p>${sigBlock()}</div>`; }
+      function renderOBCSheet(d) { const fill = (v, m = 68) => `<span class="blank" style="min-width:${m}px;">${v ? esc(v) : "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"}</span>`; return `<div class="sheet"><div class="sheet-title">OBC DECLARATION</div><p>I ${esc(d.titlePrefix)} ${fill(d.applicantName, 165)} aged about ${fill(d.ageYears, 48)} years S/o ${fill(d.fatherName, 130)} Resident of Village- ${fill(d.village, 115)}, PO- ${fill(d.postOffice, 80)}, PS- ${fill(d.policeStation, 90)}, DIST- ${fill(d.district, 120)},</p><p>That I am the deponent as well acquainted with the contents of this declaration.</p><p>That I belongs of State <span class="locked-val">Odisha</span> Cast being ${fill(d.caste, 95)} sub cast ${fill(d.subCaste, 95)} vide S.I. No of State <span class="locked-val">Odisha</span> List wich is recognized as welfare Department of India.</p><p>That I Swear this declaration in order to file it before the Thasildar, ${fill(d.tahsildar, 105)} to obtain ${fill(d.certType, 85)} Certificate for For my ${fill(d.purpose, 125)}.</p><p>Above stated conted are true to the best of my knowledge belief and information.</p>${sigBlock()}</div>`; }
+      function renderSheetByRecord(r) { return r.type === "INCOME" ? renderIncomeSheet(r) : r.type === "OBC" ? renderOBCSheet(r) : renderResidentSheet(r); }
+      function updatePreviews() { $("resPreview").innerHTML = renderResidentSheet(getResidentData()); $("incPreview").innerHTML = renderIncomeSheet(getIncomeData()); $("obcPreview").innerHTML = renderOBCSheet(getOBCData()); }
 
       function saveFormData(d, panelId, badgeId) {
-        if (!d.applicantName) {
-          $(panelId).classList.add("open");
-          notify("Please enter Applicant Name first!");
-          return;
-        }
+        if (!d.applicantName) return notify("Please enter Applicant Name first!");
         const now = new Date();
-        const prefix = d.type === "INCOME" ? "INC_" : d.type === "OBC" ? "OBC_" : "RES_";
-        const rec = {
-          ...d,
-          id: d.id || prefix + Date.now(),
-          savedAt: now.toLocaleString("en-IN"),
-          savedDate: now.toLocaleDateString("en-IN")
-        };
+        const rec = { ...d, id: d.id || d.type + "_" + Date.now(), savedAt: now.toLocaleString("en-IN"), savedDate: now.toLocaleDateString("en-IN") };
         const idx = records.findIndex((x) => x.id === rec.id);
-        if (idx >= 0) records[idx] = rec;
-        else records.unshift(rec);
-
-        $(panelId).dataset.editId = rec.id;
-        $(badgeId).hidden = false;
-        saveRecords();
-        notify("Saved " + rec.type + ": " + rec.applicantName);
+        if (idx >= 0) records[idx] = rec; else records.unshift(rec);
+        $(panelId).dataset.editId = rec.id; $(badgeId).hidden = false; saveRecords(); notify("Saved " + rec.type + ": " + rec.applicantName);
       }
 
-      function printRecord(rec) {
-        $("printStage").innerHTML = renderSheetByRecord(rec);
-        window.print();
-      }
-
+      function printRecord(rec) { $("printStage").innerHTML = renderSheetByRecord(rec); window.print(); }
       function downloadWord(rec) {
         const prefix = rec.type === "INCOME" ? "Income_Declaration" : rec.type === "OBC" ? "OBC_Declaration" : "Resident_Declaration";
-        const safe = (rec.applicantName || prefix).replace(/[^\p{L}\p{N}_-]+/gu, "_") || prefix;
+        const safe = (rec.applicantName || prefix).replace(/[^\w-]+/g, "_") || prefix;
         const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>@page{size:A4 portrait;margin:0}body{margin:0;font-family:"Times New Roman",serif}.sheet{width:210mm;height:148.5mm;padding:9mm 12mm;border-bottom:1px dashed #666}.sheet-title{text-align:center;font-weight:bold;font-size:14pt;text-decoration:underline;margin-bottom:8px}.blank,.locked-val{border-bottom:1px solid #000;padding:0 5px;font-weight:bold}.income-row{display:flex;justify-content:space-between;max-width:440px}.income-total{border-top:1px solid #000;font-weight:bold}.sig-wrap{margin-top:22px;text-align:right}.sig-box{display:inline-block;width:225px;text-align:center}.sig-space{height:34px}.sig-line{border-top:1px solid #000;padding-top:3px}</style></head><body>${renderSheetByRecord(rec)}</body></html>`;
         const blob = new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = safe + "_" + prefix + ".doc";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        notify("Word downloaded: " + a.download);
+        const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = safe + "_" + prefix + ".doc"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
-
       function downloadPDF(rec) {
-        const prefix = rec.type === "INCOME" ? "Income_Declaration" : rec.type === "OBC" ? "OBC_Declaration" : "Resident_Declaration";
-        const title = (rec.applicantName || prefix) + "_" + prefix;
         const win = window.open("", "_blank", "width=860,height=700");
-        if (!win) {
-          printRecord(rec);
-          notify("Popup blocked — use Print dialog ? Save as PDF.");
-          return;
-        }
-        win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>
-          @page{size:A4 portrait;margin:0}
-          body{margin:0;background:#fff;font-family:"Times New Roman",serif}
-          .sheet{width:210mm;height:148.5mm;padding:9mm 12mm;border-bottom:1px dashed #666;box-sizing:border-box}
-          .sheet-title{text-align:center;font-weight:700;font-size:13.5pt;text-decoration:underline;margin-bottom:8px}
-          p{margin:0 0 7px;font-size:11.4pt;line-height:1.5;text-align:justify}
-          .blank,.locked-val{display:inline-block;border-bottom:1px solid #000;padding:0 5px;font-weight:700;min-width:60px;text-align:center}
-          .income-table{margin:6px 0 8px 28px;font-size:11.2pt}.income-row{display:flex;justify-content:space-between;max-width:440px}.income-total{border-top:1px solid #000;font-weight:700}
-          .sig-wrap{margin-top:22px;display:flex;justify-content:flex-end}.sig-box{width:230px;text-align:center}.sig-space{height:34px}.sig-line{border-top:1px solid #000;padding-top:3px;font-size:10.8pt}
-        </style></head><body>${renderSheetByRecord(rec)}<script>window.onload=function(){setTimeout(function(){window.print();},200);};<\/script></body></html>`);
+        if (!win) { printRecord(rec); return; }
+        win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><style>@page{size:A4 portrait;margin:0}body{margin:0;font-family:"Times New Roman",serif}.sheet{width:210mm;height:148.5mm;padding:9mm 12mm;border-bottom:1px dashed #666;box-sizing:border-box}.sheet-title{text-align:center;font-weight:700;font-size:13.5pt;text-decoration:underline;margin-bottom:8px}p{margin:0 0 7px;font-size:11.4pt;line-height:1.5;text-align:justify}.blank,.locked-val{display:inline-block;border-bottom:1px solid #000;padding:0 5px;font-weight:700;min-width:60px;text-align:center}.income-table{margin:6px 0 8px 28px;font-size:11.2pt}.income-row{display:flex;justify-content:space-between;max-width:440px}.income-total{border-top:1px solid #000;font-weight:700}.sig-wrap{margin-top:22px;display:flex;justify-content:flex-end}.sig-box{width:230px;text-align:center}.sig-space{height:34px}.sig-line{border-top:1px solid #000;padding-top:3px;font-size:10.8pt}</style></head><body>${renderSheetByRecord(rec)}<script>window.onload=function(){setTimeout(function(){window.print();},200);};<\/script></body></html>`);
         win.document.close();
-        notify("PDF print dialog opened — choose 'Save as PDF'.");
       }
 
       function renderSaved() {
         const q = ($("searchBox").value || "").trim().toLowerCase();
         const typeFilter = $("typeFilter").value;
-        const list = records.filter((r) => {
-          const matchType = typeFilter === "ALL" || r.type === typeFilter;
-          const matchText = !q || [r.applicantName, r.village, r.residentOf, r.policeStation, r.district, r.mouza, r.caste, r.subCaste]
-            .some((v) => String(v || "").toLowerCase().includes(q));
-          return matchType && matchText;
-        });
-
-        if (!list.length) {
-          $("savedGrid").innerHTML = `<div class="empty">No saved forms match this filter.</div>`;
-          return;
-        }
-
+        const list = records.filter((r) => (typeFilter === "ALL" || r.type === typeFilter) && (!q || [r.applicantName, r.village, r.residentOf, r.policeStation, r.district, r.mouza, r.caste, r.subCaste].some((v) => String(v || "").toLowerCase().includes(q))));
+        if (!list.length) { $("savedGrid").innerHTML = '<div class="empty">No saved forms match this filter.</div>'; return; }
         $("savedGrid").innerHTML = list.map((r) => {
           const cls = r.type === "INCOME" ? "type-income" : r.type === "OBC" ? "type-obc" : "type-resident";
-          const loc = r.type === "INCOME"
-            ? `Mouza: ${r.mouza || "-"} • Total: Rs.${r.totalIncome || 0}/-`
-            : r.type === "OBC"
-              ? `State: Odisha • S.I. No: Odisha`
-              : `Vill: ${r.village || "-"} • PS: ${r.policeStation || "-"}`;
-          return `
-            <article class="saved-card">
-              <div>
-                <span class="type-pill ${cls}">${r.type}</span>
-                <strong>${esc(r.titlePrefix)} ${esc(r.applicantName)}</strong>
-                <small>${esc(loc)}</small>
-                <small>Saved: ${esc(r.savedAt)}</small>
-              </div>
-              <div class="saved-btns">
-                <button class="mini light" type="button" data-edit="${esc(r.id)}">Edit</button>
-                <button class="mini" type="button" data-print="${esc(r.id)}">Print</button>
-                <button class="mini pdf" type="button" data-pdf="${esc(r.id)}">PDF</button>
-                <button class="mini green" type="button" data-word="${esc(r.id)}">Word</button>
-                <button class="mini red" type="button" data-del="${esc(r.id)}">Delete</button>
-              </div>
-            </article>
-          `;
+          const loc = r.type === "INCOME" ? `Mouza: ${r.mouza || "-"} &bull; Total: Rs.${r.totalIncome || 0}/-` : r.type === "OBC" ? "State: Odisha &bull; S.I. No: Odisha" : `Vill: ${r.village || "-"} &bull; PS: ${r.policeStation || "-"}`;
+          return `<article class="saved-card"><div><span class="type-pill ${cls}">${r.type}</span><strong>${esc(r.titlePrefix)} ${esc(r.applicantName)}</strong><small>${loc}</small><small>Saved: ${esc(r.savedAt)}</small></div><div class="saved-btns"><button class="mini light" type="button" data-edit="${esc(r.id)}">Edit</button><button class="mini" type="button" data-print="${esc(r.id)}">Print</button><button class="mini pdf" type="button" data-pdf="${esc(r.id)}">PDF</button><button class="mini green" type="button" data-word="${esc(r.id)}">Word</button><button class="mini red" type="button" data-del="${esc(r.id)}">Delete</button></div></article>`;
         }).join("");
       }
 
       document.addEventListener("click", (e) => {
-        const btn = e.target.closest("button");
-        if (!btn) return;
-        const act = btn.dataset.action;
-
+        const btn = e.target.closest("button"); if (!btn) return; const act = btn.dataset.action;
         if (act === "dash") return showScreen("dash");
         if (act === "close-toast") { clearTimeout(toastTimer); $("toast").classList.remove("show"); return; }
-        if (act === "open-resident") { clearAllForms(); showScreen("resident"); return; }
-        if (act === "open-income") { clearAllForms(); showScreen("income"); return; }
-        if (act === "open-obc") { clearAllForms(); showScreen("obc"); return; }
+        if (act === "open-resident") { clearAllForms(); return showScreen("resident"); }
+        if (act === "open-income") { clearAllForms(); return showScreen("income"); }
+        if (act === "open-obc") { clearAllForms(); return showScreen("obc"); }
         if (act === "open-generated") return showScreen("generated");
-
-        if (act === "new-resident") { clearAllForms(); return notify("New Resident Form opened!"); }
-        if (act === "new-income") { clearAllForms(); return notify("New Income Form opened!"); }
-        if (act === "new-obc") { clearAllForms(); return notify("New OBC Form opened!"); }
-
+        if (act.startsWith("new-")) { clearAllForms(); return notify("New form opened!"); }
         if (act === "save-resident") return saveFormData(getResidentData(), "resPanel", "resEditBadge");
         if (act === "save-income") return saveFormData(getIncomeData(), "incPanel", "incEditBadge");
         if (act === "save-obc") return saveFormData(getOBCData(), "obcPanel", "obcEditBadge");
-
         if (act === "print-resident") return printRecord(getResidentData());
         if (act === "print-income") return printRecord(getIncomeData());
         if (act === "print-obc") return printRecord(getOBCData());
-
         if (act === "pdf-resident") return downloadPDF(getResidentData());
         if (act === "pdf-income") return downloadPDF(getIncomeData());
         if (act === "pdf-obc") return downloadPDF(getOBCData());
-
         if (act === "word-resident") return downloadWord(getResidentData());
         if (act === "word-income") return downloadWord(getIncomeData());
         if (act === "word-obc") return downloadWord(getOBCData());
-
         if (btn.dataset.edit) {
-          const r = records.find((x) => x.id === btn.dataset.edit);
-          if (!r) return;
-          if (r.type === "INCOME") {
-            $("incPanel").classList.add("open"); $("incPanel").dataset.editId = r.id;
-            $("incTitle").value = r.titlePrefix || "Sri"; $("incName").value = r.applicantName || "";
-            $("incAge").value = r.ageYears || ""; $("incFather").value = r.fatherName || "";
-            $("incRes").value = r.residentOf || ""; $("incPost").value = r.postOffice || "";
-            $("incPS").value = r.policeStation || ""; $("incDist").value = r.district || "";
-            $("incMouza").value = r.mouza || ""; $("incAgri").value = r.agriIncome || "";
-            $("incPension").value = r.pensionIncome || ""; $("incOther").value = r.otherIncome || "";
-            $("incTahsildar").value = r.tahsildar || ""; $("incPurpose").value = r.purpose || "";
-            $("incEditBadge").hidden = false; showScreen("income");
-          } else if (r.type === "OBC") {
-            $("obcPanel").classList.add("open"); $("obcPanel").dataset.editId = r.id;
-            $("obcTitle").value = r.titlePrefix || "Sri/Smt"; $("obcName").value = r.applicantName || "";
-            $("obcAge").value = r.ageYears || ""; $("obcFather").value = r.fatherName || "";
-            $("obcVillage").value = r.village || ""; $("obcPO").value = r.postOffice || "";
-            $("obcPS").value = r.policeStation || ""; $("obcDist").value = r.district || "";
-            $("obcState").value = "Odisha"; $("obcSlNo").value = "Odisha";
-            $("obcCaste").value = r.caste || ""; $("obcSubCaste").value = r.subCaste || "";
-            $("obcTahsildar").value = r.tahsildar || ""; $("obcCertType").value = r.certType || "";
-            $("obcPurpose").value = r.purpose || "";
-            $("obcEditBadge").hidden = false; showScreen("obc");
-          } else {
-            $("resPanel").classList.add("open"); $("resPanel").dataset.editId = r.id;
-            $("resTitle").value = r.titlePrefix || "Sri"; $("resName").value = r.applicantName || "";
-            $("resAge").value = r.ageYears || ""; $("resFather").value = r.fatherName || "";
-            $("resVillage").value = r.village || ""; $("resPost").value = r.postOffice || "";
-            $("resPS").value = r.policeStation || ""; $("resDist").value = r.district || "";
-            $("resSinceY").value = r.sinceYears || ""; $("resSinceM").value = r.sinceMonths || "";
-            $("resTahsildar").value = r.tahsildar || ""; $("resPurpose").value = r.purpose || "";
-            $("resEditBadge").hidden = false; showScreen("resident");
-          }
+          const r = records.find((x) => x.id === btn.dataset.edit); if (!r) return;
+          if (r.type === "INCOME") { $("incPanel").dataset.editId = r.id; $("incTitle").value = r.titlePrefix || "Sri"; $("incName").value = r.applicantName || ""; $("incAge").value = r.ageYears || ""; $("incFather").value = r.fatherName || ""; $("incRes").value = r.residentOf || ""; $("incPost").value = r.postOffice || ""; $("incPS").value = r.policeStation || ""; $("incDist").value = r.district || ""; $("incMouza").value = r.mouza || ""; $("incAgri").value = r.agriIncome || ""; $("incPension").value = r.pensionIncome || ""; $("incOther").value = r.otherIncome || ""; $("incTahsildar").value = r.tahsildar || ""; $("incPurpose").value = r.purpose || ""; $("incEditBadge").hidden = false; showScreen("income"); }
+          else if (r.type === "OBC") { $("obcPanel").dataset.editId = r.id; $("obcTitle").value = r.titlePrefix || "Sri/Smt"; $("obcName").value = r.applicantName || ""; $("obcAge").value = r.ageYears || ""; $("obcFather").value = r.fatherName || ""; $("obcVillage").value = r.village || ""; $("obcPO").value = r.postOffice || ""; $("obcPS").value = r.policeStation || ""; $("obcDist").value = r.district || ""; $("obcState").value = "Odisha"; $("obcSlNo").value = "Odisha"; $("obcCaste").value = r.caste || ""; $("obcSubCaste").value = r.subCaste || ""; $("obcTahsildar").value = r.tahsildar || ""; $("obcCertType").value = r.certType || ""; $("obcPurpose").value = r.purpose || ""; $("obcEditBadge").hidden = false; showScreen("obc"); }
+          else { $("resPanel").dataset.editId = r.id; $("resTitle").value = r.titlePrefix || "Sri"; $("resName").value = r.applicantName || ""; $("resAge").value = r.ageYears || ""; $("resFather").value = r.fatherName || ""; $("resVillage").value = r.village || ""; $("resPost").value = r.postOffice || ""; $("resPS").value = r.policeStation || ""; $("resDist").value = r.district || ""; $("resSinceY").value = r.sinceYears || ""; $("resSinceM").value = r.sinceMonths || ""; $("resTahsildar").value = r.tahsildar || ""; $("resPurpose").value = r.purpose || ""; $("resEditBadge").hidden = false; showScreen("resident"); }
           updatePreviews();
-          notify("Editing " + r.applicantName);
-        } else if (btn.dataset.print) {
-          const r = records.find((x) => x.id === btn.dataset.print);
-          if (r) printRecord(r);
-        } else if (btn.dataset.pdf) {
-          const r = records.find((x) => x.id === btn.dataset.pdf);
-          if (r) downloadPDF(r);
-        } else if (btn.dataset.word) {
-          const r = records.find((x) => x.id === btn.dataset.word);
-          if (r) downloadWord(r);
-        } else if (btn.dataset.del) {
-          records = records.filter((x) => x.id !== btn.dataset.del);
-          saveRecords();
-          renderSaved();
-          notify("Form deleted.");
-        }
+        } else if (btn.dataset.print) { const r = records.find((x) => x.id === btn.dataset.print); if (r) printRecord(r); }
+        else if (btn.dataset.pdf) { const r = records.find((x) => x.id === btn.dataset.pdf); if (r) downloadPDF(r); }
+        else if (btn.dataset.word) { const r = records.find((x) => x.id === btn.dataset.word); if (r) downloadWord(r); }
+        else if (btn.dataset.del) { records = records.filter((x) => x.id !== btn.dataset.del); saveRecords(); renderSaved(); }
       });
 
-      document.addEventListener("input", (e) => {
-        if (e.target.closest("#resPanel") || e.target.closest("#incPanel") || e.target.closest("#obcPanel")) updatePreviews();
-        if (e.target.id === "searchBox") renderSaved();
-      });
+      document.addEventListener("input", (e) => { if (e.target.closest("#resPanel") || e.target.closest("#incPanel") || e.target.closest("#obcPanel")) updatePreviews(); if (e.target.id === "searchBox") renderSaved(); });
+      document.addEventListener("change", (e) => { if (["resTitle", "incTitle", "obcTitle"].includes(e.target.id)) updatePreviews(); if (e.target.id === "typeFilter") renderSaved(); });
 
-      document.addEventListener("change", (e) => {
-        if (["resTitle", "incTitle", "obcTitle"].includes(e.target.id)) updatePreviews();
-        if (e.target.id === "typeFilter") renderSaved();
-      });
-
-      loadRecords();
-      updateKPIs();
-      clearAllForms();
+      loadRecords(); updateKPIs(); clearAllForms();
     })();
   </script>
 </body>
